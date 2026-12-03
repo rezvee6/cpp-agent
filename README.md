@@ -12,12 +12,18 @@ This is the evidence base for a C++ authoring skill. It is not yet the skill its
 README.md                  this index: sources, categories, the two profiles
 patterns/                  the evidence: one file per category, 01 to 12
 skills/
-  posix/                   the POSIX-profile skill
-    SKILL.md               instructions an agent loads first
-    vocabulary.md          roles (Result, Span, Logger ...) and how to bind them to a codebase
-    references/            detailed rules, loaded on demand by topic
-    skeleton/              a complete component that builds and passes its tests
+  mcu/                     the MCU-profile skill (microcontroller, no heap)
+  posix/                   the POSIX-profile skill (Linux or QNX process)
 ```
+
+Each skill folder has the same four parts:
+
+| Part | Purpose |
+|---|---|
+| `SKILL.md` | The instructions an agent loads first: the rules that are never broken, a workflow, a definition of done |
+| `vocabulary.md` | The roles the rules are written in (result type, span, logger, task context ...) and how to bind them to a real codebase |
+| `references/` | Detailed rules by topic, loaded on demand |
+| `skeleton/` | A complete small component that builds, passes its tests, and is clean under its own formatter and linter configuration |
 
 `patterns/` is for people: it records what each source does and why. Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for the MCU profile and for the POSIX profile.
 
@@ -29,12 +35,13 @@ skills/
 |---|---|
 | Pattern catalogue, all four sources, twelve categories | Done; every cited source path checked against the snapshots below |
 | POSIX skill: instructions, vocabulary mapping, references | First version |
-| POSIX skeleton component | Builds with GCC 13 and Clang 18 with warnings as errors; 22 tests pass, also under AddressSanitizer and UndefinedBehaviorSanitizer; clean under the shipped `clang-format` and `clang-tidy` configurations |
-| MCU skill and skeleton | Not started |
-| Holdout test of the POSIX skill | Not started |
+| POSIX skeleton (`skills/posix/skeleton`) | Builds with GCC 13 and Clang 18 with warnings as errors; 22 tests pass, also under AddressSanitizer and UndefinedBehaviorSanitizer; clean under its `clang-format` and `clang-tidy` configurations |
+| MCU skill: instructions, vocabulary mapping, references | First version |
+| MCU skeleton (`skills/mcu/skeleton`) | Builds with GCC 13 and Clang 18 with warnings as errors and with `-fno-exceptions -fno-rtti` on production code; 19 unit tests pass, also under sanitizers; the built libraries are checked to contain no heap, exception or RTTI references; clean under its `clang-format` and `clang-tidy` configurations. Host build only: no target toolchain or board |
+| Holdout test of either skill | Not started |
 | Licence file | Not added |
 
-The skill has not yet been tested by having an agent write a component with it. Until the holdout test exists, treat it as a draft.
+Neither skill has yet been tested by having an agent write a component with it. Until the holdout tests exist, treat both as drafts.
 
 ## Sources
 
