@@ -39,7 +39,7 @@ Each skill folder has the same four parts:
 | MCU skill: instructions, vocabulary mapping, references | First version |
 | MCU skeleton (`skills/mcu/skeleton`) | Builds with GCC 13 and Clang 18 with warnings as errors and with `-fno-exceptions -fno-rtti` on production code; 19 unit tests pass, also under sanitizers; the built libraries are checked to contain no heap, exception or RTTI references; clean under its `clang-format` and `clang-tidy` configurations. Host build only: no target toolchain or board |
 | Holdout test of either skill | Not started |
-| Licence file | Not added |
+| Licence | Apache-2.0, see `LICENSE` |
 
 Neither skill has yet been tested by having an agent write a component with it. Until the holdout tests exist, treat both as drafts.
 
@@ -119,3 +119,11 @@ Counts are `grep` counts over production code (tests, mocks and vendored third-p
 - iceoryx classic is being wound down in favour of iceoryx2. Its code remains a good exemplar; do not expect it to track newer practice.
 - S-CORE releases carry a not-for-production disclaimer. The process is aimed at ASIL-B; the safety case is unfinished.
 - The patterns here are ideas and are free to reuse. Any code copied verbatim from these repositories carries Apache-2.0 obligations (licence text and notices). The snippets in this catalogue are written fresh for illustration.
+
+## Licence
+
+Everything in this repository is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+- The skeleton sources begin with a placeholder comment instead of a licence header. That is deliberate: when you copy a skeleton into another codebase, replace the placeholder with that codebase's own header.
+- The skeletons download the Embedded Template Library (MIT) and GoogleTest (BSD-3-Clause) at build time. Neither is included in this repository.
+- The four source projects are Apache-2.0 as well. No code from them is included here; the stand-in framework headers in `skills/mcu/skeleton/vocabulary` follow the API shape of Eclipse OpenBSW and are written independently.
