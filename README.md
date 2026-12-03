@@ -1,0 +1,79 @@
+# cpp-agent
+
+A pattern catalogue for teaching coding agents to write embedded C++ the way the best open codebases do.
+
+Patterns extracted from four open-source embedded/automotive C++ codebases, organised by category. Each category file compares the four side by side, states what they agree on, and ends with a rule for each of two coherent profiles.
+
+This is the evidence base for a C++ authoring skill. It is not yet the skill itself: pick a profile, then the per-category "Rule" blocks become the skill's instructions.
+
+## Repository layout
+
+```
+README.md          this index: sources, categories, the two profiles
+patterns/          one file per category, 01 to 12
+```
+
+Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for each profile.
+
+## Status
+
+Done: extraction and category breakdown across all four sources, with every cited source path checked against the snapshots below.
+
+Next: choose a profile, turn its rule blocks into a skill (a short top-level instruction file plus one reference file per category), then test it by having an agent write a held-out component and comparing against the original.
+
+## Sources
+
+| Short name | Repositories | Snapshot | Target | Licence |
+|---|---|---|---|---|
+| OpenBSW | `eclipse-openbsw/openbsw` | `4b415e7`, 2026-12-01 | Microcontrollers (S32K, POSIX sim), FreeRTOS/ThreadX | Apache-2.0 |
+| iceoryx | `eclipse-iceoryx/iceoryx` (classic) | `9f9fb0d`, 2026-08-18 | POSIX: Linux, QNX | Apache-2.0 |
+| S-CORE | `eclipse-score/baselibs` `80eeb0e`, `communication` `1b3f77a`, `score_cpp_policies` `9810c93` | 2026-12-02, 2026-12-02, 2026-11-24 | High-performance ECUs: Linux, QNX 8 | Apache-2.0 |
+| Pigweed | `google/pigweed` | `2ce0a1a`, 2026-12-02 | Microcontrollers, any RTOS or bare metal | Apache-2.0 |
+
+All four build as C++17. OpenBSW's root `CMakeLists.txt` defaults to C++17 and its module spec allows C++20/23; it uses C++20 concepts when the compiler has them. Pigweed requires code to compile as C++17 and permits C++20 features that degrade cleanly.
+
+## Categories
+
+| # | File | Covers |
+|---|---|---|
+| 01 | [Memory and ownership](patterns/01-memory-and-ownership.md) | Heap policy, fixed-capacity containers, allocators, lifetime |
+| 02 | [Error handling](patterns/02-error-handling.md) | Result types, contracts, fatal errors, exceptions |
+| 03 | [Types and API design](patterns/03-types-and-api-design.md) | Spans, strong types, enums, `constexpr`, `[[nodiscard]]`, casts |
+| 04 | [Classes and interfaces](patterns/04-classes-and-interfaces.md) | Construction, destructors, special members, polymorphism |
+| 05 | [Concurrency and interrupts](patterns/05-concurrency-and-interrupts.md) | Locks, atomics, ISR safety, lock-free structures |
+| 06 | [Lifecycle and execution](patterns/06-lifecycle-and-execution.md) | Startup/shutdown, task contexts, async models |
+| 07 | [Platform abstraction](patterns/07-platform-abstraction.md) | OS wrappers, BSP interfaces, facades, test seams |
+| 08 | [Communication and diagnostics](patterns/08-communication-and-diagnostics.md) | UDS/DID jobs, IPC, RPC, byte handling |
+| 09 | [Logging](patterns/09-logging.md) | Logger APIs, levels, what to log |
+| 10 | [Testing](patterns/10-testing.md) | Frameworks, naming, mocks, death tests |
+| 11 | [Tooling and static analysis](patterns/11-tooling-and-static-analysis.md) | Warnings, clang-tidy, sanitizers, suppressions |
+| 12 | [Naming and layout](patterns/12-naming-and-layout.md) | Identifiers, files, formatting, module structure |
+
+## The two profiles
+
+The four codebases split cleanly into two families. Their rules contradict each other across families (heap policy, destructor rule, naming), so a skill must commit to one.
+
+| | Profile A: MCU, no heap | Profile B: SoC, POSIX |
+|---|---|---|
+| Primary source | OpenBSW | S-CORE |
+| Secondary source | Pigweed (ISR, `constexpr`, lock annotations) | iceoryx (shared memory, lock-free, POSIX wrappers) |
+| Heap | Forbidden; placement new into static storage only | Allowed through injected memory resources; forbidden inside shared memory |
+| Recoverable errors | Return-code enum, `::etl::expected` | `score::Result<T>`, `score::cpp::expected<T, E>` |
+| Contract violation | Assert macro, MCU reset via hook | Terminate the process (fail-silent) |
+| Interface destructor | Protected, non-virtual | Public, virtual |
+| Naming | `lowerCamelCase` functions, `_member` | `PascalCase` functions, `member_` |
+| Build | CMake | Bazel |
+
+Pigweed and iceoryx each have their own naming style. Use them as sources for specific techniques, not for style.
+
+## How the numbers were produced
+
+Counts are `grep` counts over production code (tests, mocks and vendored third-party code excluded) at the snapshots above. Treat them as orders of magnitude that show which constructs a codebase actually relies on, not as exact figures.
+
+## Things to know before building on this
+
+- Three of the four already ship instructions written for coding agents: `openbsw/AGENTS.md`, `score-baselibs/AGENTS.md` with `score-baselibs/docs/cpp-style-guide.md`, and `pigweed/AGENTS.md` with `pigweed/.agents/agents/cpp_reviewer.md`. They are the closest existing examples of the target artefact and worth reading in full.
+- Written rules and code disagree in places. iceoryx's guide still names `IOX_EXPECTS`/`IOX_ENSURES` while the code has moved to `IOX_ENFORCE`/`IOX_ASSERT`/`IOX_PANIC`. S-CORE's style guide warns that some neighbouring files predate it. Where they disagree, this catalogue follows the code and says so.
+- iceoryx classic is being wound down in favour of iceoryx2. Its code remains a good exemplar; do not expect it to track newer practice.
+- S-CORE releases carry a not-for-production disclaimer. The process is aimed at ASIL-B; the safety case is unfinished.
+- The patterns here are ideas and are free to reuse. Any code copied verbatim from these repositories carries Apache-2.0 obligations (licence text and notices). The snippets in this catalogue are written fresh for illustration.
