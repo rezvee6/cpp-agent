@@ -75,8 +75,8 @@ What to copy: one class per DID or per family of DIDs; access conditions as cons
 
 ## Rule
 
-**Profile A.** Implement each DID as a `final` job class deriving from the data-identifier base. Express session and security restrictions through the constructor mask. In `process`, validate `requestLength` first, write into the connection's response buffer, and return an ISO code. Read and write multi-byte fields through endian-typed fields or explicit shifts, never by casting.
+**MCU profile.** Implement each DID as a `final` job class deriving from the data-identifier base. Express session and security restrictions through the constructor mask. In `process`, validate `requestLength` first, write into the connection's response buffer, and return an ISO code. Read and write multi-byte fields through endian-typed fields or explicit shifts, never by casting.
 
-**Profile B.** Design payload types as fixed-size, pointer-free structs. Loan, fill in place, publish; handle loan failure explicitly. Keep the service interface (events, fields, methods) in one header shared by both sides.
+**POSIX profile.** Design payload types as fixed-size, pointer-free structs. Loan, fill in place, publish; handle loan failure explicitly. Keep the service interface (events, fields, methods) in one header shared by both sides.
 
 **Both.** Validate length before content. Return a status and let the caller decide. Do not block in a message handler; defer long work.

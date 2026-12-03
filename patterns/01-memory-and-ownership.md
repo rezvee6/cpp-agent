@@ -38,8 +38,8 @@
 
 ## Rule
 
-**Profile A (MCU).** Never use `new`, `delete`, `malloc` or any allocating standard container. Give every object static or automatic storage. Use `::etl::vector<T, N>`, `::etl::array`, `::etl::pool` and intrusive lists. Pass buffers as `::etl::span<uint8_t const>` (read) or `::etl::span<uint8_t>` (write). Use placement new only into storage you declared statically. Size every container from a named constant.
+**MCU profile.** Never use `new`, `delete`, `malloc` or any allocating standard container. Give every object static or automatic storage. Use `::etl::vector<T, N>`, `::etl::array`, `::etl::pool` and intrusive lists. Pass buffers as `::etl::span<uint8_t const>` (read) or `::etl::span<uint8_t>` (write). Use placement new only into storage you declared statically. Size every container from a named constant.
 
-**Profile B (SoC).** Allocate only through a `score::cpp::pmr::memory_resource` handed to you; never call the global allocator on a hot or safety-relevant path after initialisation. Express ownership with `std::unique_ptr`; use `std::shared_ptr` only when ownership is really shared. Anything placed in shared memory must be trivially relocatable: fixed capacity, `OffsetPtr` instead of raw pointers, no virtual functions.
+**POSIX profile.** Allocate only through a `score::cpp::pmr::memory_resource` handed to you; never call the global allocator on a hot or safety-relevant path after initialisation. Express ownership with `std::unique_ptr`; use `std::shared_ptr` only when ownership is really shared. Anything placed in shared memory must be trivially relocatable: fixed capacity, `OffsetPtr` instead of raw pointers, no virtual functions.
 
 **Both.** Take dependencies by reference in the constructor. Document the lifetime of any reference, pointer or span you keep after a call returns.

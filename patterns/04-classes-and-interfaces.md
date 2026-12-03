@@ -59,8 +59,8 @@ The builder form has one property the others lack: it works without a heap *and*
 
 ## Rule
 
-**Profile A.** Constructor bodies are empty; initialise in the initialiser list. Put fallible setup in `init()` and return a code. Prefix interfaces with `I`; give them a protected non-virtual destructor. Declare every other class `final` with a public non-virtual destructor. For hot-path hardware interfaces, define a concept and check each implementation with a `static_assert`. Avoid setters.
+**MCU profile.** Constructor bodies are empty; initialise in the initialiser list. Put fallible setup in `init()` and return a code. Prefix interfaces with `I`; give them a protected non-virtual destructor. Declare every other class `final` with a public non-virtual destructor. For hot-path hardware interfaces, define a concept and check each implementation with a `static_assert`. Avoid setters.
 
-**Profile B.** Provide a static `Create()` returning `score::Result<T>` for anything that can fail to construct. Interfaces take the plain name and a public virtual destructor; implementations are `NameImpl`, mocks `NameMock`. Order sections public, protected, private.
+**POSIX profile.** Provide a static `Create()` returning `score::Result<T>` for anything that can fail to construct. Interfaces take the plain name and a public virtual destructor; implementations are `NameImpl`, mocks `NameMock`. Order sections public, protected, private.
 
 **Both.** Mark non-base classes `final`. Declare all five special members or none. Delete copy and move on any type whose address is stored elsewhere. Use `override`. Declare members so that owners precede dependents.

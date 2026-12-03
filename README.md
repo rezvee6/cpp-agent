@@ -2,7 +2,7 @@
 
 A pattern catalogue for teaching coding agents to write embedded C++ the way the best open codebases do.
 
-Patterns extracted from four open-source embedded/automotive C++ codebases, organised by category. Each category file compares the four side by side, states what they agree on, and ends with a rule for each of two coherent profiles.
+Patterns extracted from four open-source embedded/automotive C++ codebases, organised by category. Each category file compares the four side by side, states what they agree on, and ends with a rule for each of two profiles: the **MCU profile** for microcontroller code and the **POSIX profile** for Linux or QNX code.
 
 This is the evidence base for a C++ authoring skill. It is not yet the skill itself: pick a profile, then the per-category "Rule" blocks become the skill's instructions.
 
@@ -13,7 +13,7 @@ README.md          this index: sources, categories, the two profiles
 patterns/          one file per category, 01 to 12
 ```
 
-Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for each profile.
+Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for the MCU profile and for the POSIX profile.
 
 ## Status
 
@@ -51,16 +51,36 @@ All four build as C++17. OpenBSW's root `CMakeLists.txt` defaults to C++17 and i
 
 ## The two profiles
 
-The four codebases split cleanly into two families. Their rules contradict each other across families (heap policy, destructor rule, naming), so a skill must commit to one.
+The four codebases split cleanly into two families. Their rules contradict each other across families (heap policy, destructor rule, naming), so they cannot be blended into one rule set. Every category file therefore ends with two rules, one per profile.
 
-| | Profile A: MCU, no heap | Profile B: SoC, POSIX |
+### Which profile to use
+
+Choose by what the platform underneath your component provides, not by how abstract the component is.
+
+| You are writing | Use |
+|---|---|
+| A component for a microcontroller: RTOS or bare metal, no heap, interrupts, direct access to buses and peripherals | **MCU profile** |
+| A component for an application processor running Linux or QNX: processes, memory protection, a heap | **POSIX profile** |
+
+A quick test: if there is no operating system to clean up after a failed process and no heap to allocate from, it is the MCU profile. If the component runs as, or inside, a POSIX process, it is the POSIX profile.
+
+Both profiles cover low-level and high-level code. The MCU profile includes application-level work such as UDS diagnostics and component lifecycle; the POSIX profile includes shared-memory allocators and lock-free queues. The MCU profile sits closer to the hardware in the vehicle stack, but the dividing line is the execution environment.
+
+Never mix the two in one component. A system with both sides (an MCU talking to a SoC) uses each profile on its own side of the link.
+
+### What each profile contains
+
+| | MCU profile | POSIX profile |
 |---|---|---|
+| Target | Microcontroller, RTOS or bare metal | SoC running Linux or QNX |
 | Primary source | OpenBSW | S-CORE |
-| Secondary source | Pigweed (ISR, `constexpr`, lock annotations) | iceoryx (shared memory, lock-free, POSIX wrappers) |
+| Secondary source | Pigweed (ISR rules, `constexpr`, lock annotations) | iceoryx (shared memory, lock-free, POSIX call wrappers) |
 | Heap | Forbidden; placement new into static storage only | Allowed through injected memory resources; forbidden inside shared memory |
 | Recoverable errors | Return-code enum, `::etl::expected` | `score::Result<T>`, `score::cpp::expected<T, E>` |
 | Contract violation | Assert macro, MCU reset via hook | Terminate the process (fail-silent) |
+| Fallible construction | Empty constructor plus `init()` | Static `Create()` factory |
 | Interface destructor | Protected, non-virtual | Public, virtual |
+| Concurrency | One task context per component; work posted between contexts | Threads, mutexes, stop tokens |
 | Naming | `lowerCamelCase` functions, `_member` | `PascalCase` functions, `member_` |
 | Build | CMake | Bazel |
 

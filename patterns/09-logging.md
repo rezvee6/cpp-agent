@@ -23,7 +23,7 @@
 
 ## Where they differ
 
-**printf-style or stream.** The MCU codebases use printf-style. It keeps the format string as a single constant, which makes it possible to strip the string from the binary and send an ID plus arguments instead (Pigweed's tokenised logging). The POSIX codebases use streams, which are type-safe and easier to extend, and cost more code at every call site. For Profile A the printf form is the right default for that reason.
+**printf-style or stream.** The MCU codebases use printf-style. It keeps the format string as a single constant, which makes it possible to strip the string from the binary and send an ID plus arguments instead (Pigweed's tokenised logging). The POSIX codebases use streams, which are type-safe and easier to extend, and cost more code at every call site. For the MCU profile the printf form is the right default for that reason.
 
 **Fatal logs.** iceoryx reserves the top level for use together with its error handler: a fatal log should be accompanied by the call that actually stops the process. Logging "fatal" and carrying on is a defect.
 
@@ -46,8 +46,8 @@
 
 ## Rule
 
-**Profile A.** Declare one logger component per module. Log with `Logger::<level>(COMPONENT, "format", args...)`. Keep format strings literal. Do not log from an ISR.
+**MCU profile.** Declare one logger component per module. Log with `Logger::<level>(COMPONENT, "format", args...)`. Keep format strings literal. Do not log from an ISR.
 
-**Profile B.** Log with the stream API at the correct level. Include the failing value and the error's own text (`result.error()`), not just a fixed sentence.
+**POSIX profile.** Log with the stream API at the correct level. Include the failing value and the error's own text (`result.error()`), not just a fixed sentence.
 
 **Both.** Log an error once, at the point it becomes an error to the caller. Include the identifiers needed to act on it (which instance, which ID, expected versus actual). No periodic info logs without rate limiting. A fatal log is always followed by the fatal handler.

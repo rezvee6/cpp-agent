@@ -45,8 +45,8 @@
 
 ## Rule
 
-**Profile A.** Use `::etl::` vocabulary types with the leading `::`. Write east const. Brace-initialise built-in types. Model wire formats with endian-typed fields. Write unsigned literals with a `U` suffix. Store callbacks as `::etl::delegate`.
+**MCU profile.** Use `::etl::` vocabulary types with the leading `::`. Write east const. Brace-initialise built-in types. Model wire formats with endian-typed fields. Write unsigned literals with a `U` suffix. Store callbacks as `::etl::delegate`.
 
-**Profile B.** Use `score::cpp::` backports instead of any C++20 `std::` type, and `std::` for C++17 types. Write west const. Brace-initialise everything. Order parameters inputs, in/out, outputs. Use `score::cpp::callback` instead of `std::function`.
+**POSIX profile.** Use `score::cpp::` backports instead of any C++20 `std::` type, and `std::` for C++17 types. Write west const. Brace-initialise everything. Order parameters inputs, in/out, outputs. Use `score::cpp::callback` instead of `std::function`.
 
 **Both.** Fixed-width integers. `enum class` with a stated underlying type. `explicit` single-argument constructors. `constexpr` for every constant and for simple constructors. `static_cast` only. `[[nodiscard]]` on any function whose result must not be dropped. Prefer a `static_assert` to a run-time check.

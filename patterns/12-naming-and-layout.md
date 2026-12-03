@@ -63,8 +63,8 @@ This is the category where the four agree least. That is expected: naming is con
 
 ## Rule
 
-**Profile A (OpenBSW column).** Types `UpperCamelCase`; functions and variables `lowerCamelCase`; members `_name`; static constants and enumerators `ALL_CAPS`; interfaces `IName`; booleans `isX`/`hasX`. Files `ClassName.h`/`ClassName.cpp` with `#pragma once`. East const. Module laid out as `include/<module>`, `src/<module>`, `mock`, `test`, `doc`.
+**MCU profile (OpenBSW column).** Types `UpperCamelCase`; functions and variables `lowerCamelCase`; members `_name`; static constants and enumerators `ALL_CAPS`; interfaces `IName`; booleans `isX`/`hasX`. Files `ClassName.h`/`ClassName.cpp` with `#pragma once`. East const. Module laid out as `include/<module>`, `src/<module>`, `mock`, `test`, `doc`.
 
-**Profile B (S-CORE column).** Types and functions `PascalCase`; variables and files `snake_case`; members `name_`; constants and enumerators `kName`; interface `Name`, implementation `NameImpl`, mock `NameMock`. Include guards derived from the path. West const. Source, test and mock side by side.
+**POSIX profile (S-CORE column).** Types and functions `PascalCase`; variables and files `snake_case`; members `name_`; constants and enumerators `kName`; interface `Name`, implementation `NameImpl`, mock `NameMock`. Include guards derived from the path. West const. Source, test and mock side by side.
 
 **Both.** Let `clang-format` decide everything it can. Match the module you are editing if it is consistent, and the written guide if it is not.

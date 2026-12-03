@@ -62,6 +62,6 @@ Each project has a fixed form, and each requires a reason.
 5. Never suppress a thread-safety diagnostic.
 6. Do not add a dependency or a new standard header family without checking it is permitted.
 
-**Profile A adds:** confirm the target build has `-fno-exceptions -fno-rtti`; no VLAs.
+**MCU profile adds:** confirm the target build has `-fno-exceptions -fno-rtti`; no VLAs.
 
-**Profile B adds:** run the tests under ASan+UBSan+LSan, and under TSan for anything with threads. Record architectural deviations once, centrally.
+**POSIX profile adds:** run the tests under ASan+UBSan+LSan, and under TSan for anything with threads. Record architectural deviations once, centrally.

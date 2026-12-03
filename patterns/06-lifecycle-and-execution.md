@@ -35,7 +35,7 @@ Convenience bases (`AsyncLifecycleComponent`, `SingleContextLifecycleComponent`,
 
 ## Illustration
 
-Profile A component skeleton:
+MCU profile component skeleton:
 
 ```cpp
 class DoorControl final
@@ -71,8 +71,8 @@ The constructor stores the context and calls `setTransitionContext(context)`, no
 
 ## Rule
 
-**Profile A.** Every component derives from a lifecycle base and implements `init`, `run`, `shutdown`. Each ends by calling `transitionDone()`, possibly later from a callback. In the constructor, store references and set the transition context; nothing else. Start periodic work in `run` with a timeout object that is a member; cancel it in `shutdown`. Assign the component to a run level that reflects what it depends on.
+**MCU profile.** Every component derives from a lifecycle base and implements `init`, `run`, `shutdown`. Each ends by calling `transitionDone()`, possibly later from a callback. In the constructor, store references and set the transition context; nothing else. Start periodic work in `run` with a timeout object that is a member; cancel it in `shutdown`. Assign the component to a run level that reflects what it depends on.
 
-**Profile B.** Construct through factories at start-up in dependency order, and hold components by `std::unique_ptr` in the owner that defines their lifetime. Pass a stop token to anything that runs. Destroy in reverse order. Guard any singleton against use during static destruction.
+**POSIX profile.** Construct through factories at start-up in dependency order, and hold components by `std::unique_ptr` in the owner that defines their lifetime. Pass a stop token to anything that runs. Destroy in reverse order. Guard any singleton against use during static destruction.
 
 **Both.** No logic in static initialisers. No dependence on initialisation order across files. Every `init` has a matching, tested `shutdown`.

@@ -47,8 +47,8 @@ The cost is a global access point, and the registration is documented as not thr
 
 ## Rule
 
-**Profile A.** Reach hardware only through a BSP interface. Put the interface (or concept) in the library and the implementation under the platform directory. Keep pin and instance tables in a separate configuration source per platform. Make sure the component builds and runs on the POSIX platform.
+**MCU profile.** Reach hardware only through a BSP interface. Put the interface (or concept) in the library and the implementation under the platform directory. Keep pin and instance tables in a separate configuration source per platform. Make sure the component builds and runs on the POSIX platform.
 
-**Profile B.** Call the OS only through the OSAL class for that header; add a method there if one is missing. Never include a raw POSIX header in component code. In tests, substitute with a mock guard and exercise the failure paths.
+**POSIX profile.** Call the OS only through the OSAL class for that header; add a method there if one is missing. Never include a raw POSIX header in component code. In tests, substitute with a mock guard and exercise the failure paths.
 
 **Both.** Convert native errors to the project error type at the wrapper and nowhere else. No `#ifdef` on platform in component code. Every new abstraction ships with its mock or host implementation.

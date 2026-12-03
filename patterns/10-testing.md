@@ -62,8 +62,8 @@ TEST_F(SensorReaderFixture, ReadReturnsErrorWhenBusIsBusy)
 
 ## Rule
 
-**Profile A.** Put tests in the module's `test/` folder, suite named `<Class>Test`. Write a Doxygen description above each test. No `if` or loops in a test; expected values are literals. Instantiate mocks as `StrictMock`. Ship a mock for every interface the module defines, in its `mock/` folder.
+**MCU profile.** Put tests in the module's `test/` folder, suite named `<Class>Test`. Write a Doxygen description above each test. No `if` or loops in a test; expected values are literals. Instantiate mocks as `StrictMock`. Ship a mock for every interface the module defines, in its `mock/` folder.
 
-**Profile B.** Name the file `<class_name>_test.cpp` beside the source. Structure each test as Given / When / Then with those comments. Defaults go in the fixture with `ON_CALL`; use `EXPECT_CALL` only for the interaction under test. Add a death test for every precondition.
+**POSIX profile.** Name the file `<class_name>_test.cpp` beside the source. Structure each test as Given / When / Then with those comments. Defaults go in the fixture with `ON_CALL`; use `EXPECT_CALL` only for the interaction under test. Add a death test for every precondition.
 
 **Both.** One behaviour per test. Test every error return and every contract. Anonymous namespace. No disabled test without a ticket reference.

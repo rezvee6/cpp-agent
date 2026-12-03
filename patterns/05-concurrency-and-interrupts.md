@@ -28,7 +28,7 @@
 
 **ISR rules (MCU only).** Pigweed writes them down: a function callable from an interrupt must be documented as ISR safe, must not block, allocate or take a lock that is not interrupt safe, and may log only if the logging backend is ISR safe. NMI safety is separate from ISR safety.
 
-**64-bit atomics.** Pigweed bans them in portable code because most 32-bit targets have no lock-free implementation and the link fails without `libatomic`. This applies to any Profile A component.
+**64-bit atomics.** Pigweed bans them in portable code because most 32-bit targets have no lock-free implementation and the link fails without `libatomic`. This applies to any MCU-profile component.
 
 **iceoryx's suppression rule** generalises well: a thread-unsafe C function hidden inside a class makes every instance of that class unsafe, even when each instance lives on its own thread. Never silence that warning; wrap or replace the function.
 
@@ -44,8 +44,8 @@
 
 ## Rule
 
-**Profile A.** Give each component exactly one execution context and state it in the class comment. Hand work to another context with `async::execute`; do not call across contexts directly. Protect data shared with an interrupt using a scoped interrupt lock, held for a few instructions only. In an ISR: no blocking, no allocation, no logging unless the backend allows it. No 64-bit atomics.
+**MCU profile.** Give each component exactly one execution context and state it in the class comment. Hand work to another context with `async::execute`; do not call across contexts directly. Protect data shared with an interrupt using a scoped interrupt lock, held for a few instructions only. In an ISR: no blocking, no allocation, no logging unless the backend allows it. No 64-bit atomics.
 
-**Profile B.** Use `std::mutex` with `std::lock_guard`. Pass a `score::cpp::stop_token` into any loop or blocking wait so it can be cancelled. Prefer a value wrapped with its lock to a bare mutex beside the data. Run the test suite under ThreadSanitizer.
+**POSIX profile.** Use `std::mutex` with `std::lock_guard`. Pass a `score::cpp::stop_token` into any loop or blocking wait so it can be cancelled. Prefer a value wrapped with its lock to a bare mutex beside the data. Run the test suite under ThreadSanitizer.
 
 **Both.** Document thread safety on every public function. Use only the project's lock wrappers. If the compiler is Clang, annotate guarded members and lock requirements. Never suppress a thread-safety diagnostic.

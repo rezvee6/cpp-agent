@@ -35,7 +35,7 @@
 
 ## Illustration
 
-Profile A shape:
+MCU profile shape:
 
 ```cpp
 enum class ReadError : uint8_t { BUSY, OUT_OF_RANGE };
@@ -47,7 +47,7 @@ enum class ReadError : uint8_t { BUSY, OUT_OF_RANGE };
 }
 ```
 
-Profile B shape:
+POSIX profile shape:
 
 ```cpp
 score::Result<std::uint16_t> ReadSensor(const std::uint8_t channel) noexcept
@@ -69,8 +69,8 @@ score::Result<std::uint16_t> ReadSensor(const std::uint8_t channel) noexcept
 
 ## Rule
 
-**Profile A.** Return a module-scoped `enum class` for operations that can fail, or `::etl::expected<T, E>` when there is also a value. Check the result on the line that produced it. Discard a result only with an explicit `(void)` cast. Use `ETL_ASSERT` for contract violations only. Do not write `noexcept`.
+**MCU profile.** Return a module-scoped `enum class` for operations that can fail, or `::etl::expected<T, E>` when there is also a value. Check the result on the line that produced it. Discard a result only with an explicit `(void)` cast. Use `ETL_ASSERT` for contract violations only. Do not write `noexcept`.
 
-**Profile B.** Return `score::Result<T>` (or `score::cpp::expected<T, E>` for OS-level errors). Mark every function `noexcept`. Check preconditions with the precondition macros; they terminate. Never catch, never throw.
+**POSIX profile.** Return `score::Result<T>` (or `score::cpp::expected<T, E>` for OS-level errors). Mark every function `noexcept`. Check preconditions with the precondition macros; they terminate. Never catch, never throw.
 
 **Both.** Decide for each failure which tier it is before writing code. Never assert on external input. Use an optional for "absent". Log once, at the point the error is first known to be an error.
