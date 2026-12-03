@@ -9,17 +9,32 @@ This is the evidence base for a C++ authoring skill. It is not yet the skill its
 ## Repository layout
 
 ```
-README.md          this index: sources, categories, the two profiles
-patterns/          one file per category, 01 to 12
+README.md                  this index: sources, categories, the two profiles
+patterns/                  the evidence: one file per category, 01 to 12
+skills/
+  posix/                   the POSIX-profile skill
+    SKILL.md               instructions an agent loads first
+    vocabulary.md          roles (Result, Span, Logger ...) and how to bind them to a codebase
+    references/            detailed rules, loaded on demand by topic
+    skeleton/              a complete component that builds and passes its tests
 ```
 
-Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for the MCU profile and for the POSIX profile.
+`patterns/` is for people: it records what each source does and why. Every category file has the same shape: what all four agree on, a side-by-side table, where they differ and why, where to look in the source, and a rule for the MCU profile and for the POSIX profile.
+
+`skills/` is for agents: each skill is the rules of one profile in the form an agent follows, with a worked example.
 
 ## Status
 
-Done: extraction and category breakdown across all four sources, with every cited source path checked against the snapshots below.
+| Piece | State |
+|---|---|
+| Pattern catalogue, all four sources, twelve categories | Done; every cited source path checked against the snapshots below |
+| POSIX skill: instructions, vocabulary mapping, references | First version |
+| POSIX skeleton component | Builds with GCC 13 and Clang 18 with warnings as errors; 22 tests pass, also under AddressSanitizer and UndefinedBehaviorSanitizer; clean under the shipped `clang-format` and `clang-tidy` configurations |
+| MCU skill and skeleton | Not started |
+| Holdout test of the POSIX skill | Not started |
+| Licence file | Not added |
 
-Next: choose a profile, turn its rule blocks into a skill (a short top-level instruction file plus one reference file per category), then test it by having an agent write a held-out component and comparing against the original.
+The skill has not yet been tested by having an agent write a component with it. Until the holdout test exists, treat it as a draft.
 
 ## Sources
 
